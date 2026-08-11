@@ -14,7 +14,8 @@ if (connectionString) {
       password: decodeURIComponent(url.password),
       host: url.hostname,
       port: parseInt(url.port || '5432'),
-      database: url.pathname.slice(1)
+      database: url.pathname.slice(1),
+      ssl: url.searchParams.get('sslmode') === 'require' ? { rejectUnauthorized: false } : undefined
     };
   } catch (e) {}
 }
